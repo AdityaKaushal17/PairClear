@@ -6,17 +6,8 @@ const types = { Close: [
   ["swap","bool"], ["maxInput","uint256"], ["invoicesHash","bytes32"]
 ].map(([name,type])=>({name,type})) };
 
-// Each local agent checks its own receipt book. A matching job ID alone cannot authorize new terms.
-function review(invoices, receipts) {
-  const accepted = [], held = [];
-  for (const row of invoices) {
-    const receipt = receipts.get(row.id);
-    if (receipt && receipt.receipt === row.receipt && receipt.amount === row.amount &&
-        receipt.aOwesB === row.aOwesB) accepted.push(row);
-    else held.push(row);
-  }
-  return { accepted, held };
-}
+const {review} = require("./receipt-policy");
+
 function invoicesHash(rows) { return keccak256(coder.encode([invoiceType], [rows])); }
 
 async function signClose(wallet, domain, terms, proposed, book) {

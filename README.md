@@ -55,7 +55,7 @@ Codex generated the PairClear contract, fixture contracts, scripts, test cases, 
 
 ## For judges
 
-Open [the public receipt viewer](docs/index.html) from a downloaded checkout or serve the docs directory as a static site. GitHub's source browser shows the HTML source. The viewer checks both signatures from the recorded Sepolia agreement and lets you edit a copy. [View the settlement on Etherscan](https://sepolia.etherscan.io/tx/0x41e9bddbcfd245385e840496b851e8614a14aeeb74d5b56fd75019a3ba42036f).
+Open [the public receipt viewer](docs/index.html) from a downloaded checkout or serve the docs directory as a static site. GitHub's source browser shows the HTML source. The viewer checks both signatures from the recorded Sepolia agreement and lets you edit a copy. In “Why did the 2-unit invoice stay open?”, vary A’s receipt for job 88. The same matching rule used by the signing workers explains missing receipts, different prices, delivery hashes and directions. Accepting the extra invoice changes the hypothetical pre-settlement net to 5 test USDC. The archived receipt continues to show the original payment of 3. [View the settlement on Etherscan](https://sepolia.etherscan.io/tx/0x41e9bddbcfd245385e840496b851e8614a14aeeb74d5b56fd75019a3ba42036f).
 
 ![Public settlement receipt](docs/settlement-preview.png)
 
