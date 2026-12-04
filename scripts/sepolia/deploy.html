@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deploy PairClear on Sepolia</title>
+<style>
+body{font:16px/1.6 system-ui;color:#20372b;background:#f5f7f1;max-width:44rem;margin:7vh auto;padding:0 1.25rem}h1{font:2.7rem/1.12 Georgia,serif}button{font:inherit;padding:.55em .9em;border:1px solid #2b503a;border-radius:6px;margin:4px 0;background:white;color:#193727;cursor:pointer}button:disabled{opacity:.45;cursor:default}pre,output{white-space:pre-wrap;overflow-wrap:anywhere;display:block}output{background:#fff;padding:1rem;border-left:3px solid #3c8052;margin:1rem 0}a{color:#195638}small{letter-spacing:.04em}
+</style><small>PairClear / Ethereum Sepolia</small><h1>Deploy the settlement contract</h1><p>Creates a PairClear contract for test USDC and test WETH using the 0.01% Uniswap v3 pool fee. The deployment sends 0 ETH in value. The wallet pays testnet gas.</p>
+<details><summary>Constructor arguments</summary><pre id="args"></pre></details>
+<button id="connect">1. Connect test wallet</button> <button id="deploy" disabled>2. Review deployment in MetaMask</button>
+<output id="status" aria-live="polite">Open this page in a browser with MetaMask.</output><a id="explorer" hidden target="_blank" rel="noopener">View Sepolia transaction</a><script src="/deploy.js"></script></html>
