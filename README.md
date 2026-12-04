@@ -37,7 +37,9 @@ Open `evidence/PairClear-Receipt.html` in a browser. Change the indexing amount 
 
 ## Public testnet progress
 
-Run `npm run quote:sepolia` to request new quotes. Optionally set `SEPOLIA_RPC_URL` to an Ethereum Sepolia RPC endpoint. The sample in `evidence/sepolia-quote.json` contains four fee tiers that returned quotes for 3 test USDC at block 12,268,258. A quote describes that block. Public PairClear deployment, two-party signing and a mined public settlement are outstanding. The next acceptance test is a single Sepolia receipt with both PairClear and Uniswap pool events plus evidence of the creditor's test USDC increase. ENS counterparty discovery is a subsequent milestone.
+The public settlement closed 17 test USDC in gross obligations with one 3 test USDC transfer. Both demo accounts signed, and the disputed invoice stayed open. [Evidence, explorer link and verification command](docs/sepolia-demo.md)
+
+Run `npm run quote:sepolia` to request fresh quotes. ENS discovery is pending.
 
 ## Scope and provenance
 
@@ -49,4 +51,4 @@ Protocol references: [Uniswap Ethereum deployments](https://docs.uniswap.org/con
 
 ## AI assistance disclosure
 
-Codex generated the PairClear contract, fixture contracts, scripts, test cases, viewer, project configuration and documentation during this build. Codex executed the local demo, regression tests and the read-only public quote request. Protocol dependencies and upstream bytecode are attributed above. Aditya's independent implementation, testing and review should be documented as they occur.
+Codex generated the PairClear contract, fixture contracts, scripts, test cases, viewer, project configuration and documentation during this build. Codex executed the local demo, regression tests and the read-only public quote request. Protocol dependencies and upstream bytecode are attributed above. Aditya ran the local tests and demo, deployed the contract via MetaMask, and completed the two-account settlement on Sepolia. Codex wrote and ran the read-only receipt verifier.
