@@ -6,7 +6,8 @@
   "scripts": {
     "demo": "node scripts/demo.js",
     "test": "node --test test/*.test.js",
-    "compile": "node scripts/compile.js"
+    "compile": "node scripts/compile.js",
+    "quote:sepolia": "node scripts/quote.js"
   },
   "engines": {
     "node": ">=22"

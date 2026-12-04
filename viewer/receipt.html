@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PairClear · Settlement receipt</title>
+<style>
+:root{--ink:#142f27;--paper:#fbfaf5;--border:#ccd7cd;--ok:#175b3c;--no:#914020}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header,main{max-width:940px;margin:auto;padding:22px clamp(18px,5vw,62px)}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}strong.brand{font:700 23px Georgia,serif}small{font-size:13px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.08}h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.04em;margin:.35em 0}h2{font-size:27px;margin:1.4em 0 .5em}.summary{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--border);padding:18px 0;gap:12px}.summary b{display:block;font-size:clamp(21px,4vw,37px);letter-spacing:-.045em}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--border)}th{font-size:12px}.state{font-weight:650;color:var(--ok)}.open,.invalid{color:var(--no)}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input,button{font:inherit;border:1px solid var(--border);border-radius:5px;padding:8px 11px;background:white}input{width:100px}button{background:var(--ink);color:white;cursor:pointer}output{display:block;margin:12px 0;font-weight:650}details{margin-top:25px}code{font-size:12px;overflow-wrap:anywhere}summary{cursor:pointer}footer{margin:35px 0;color:#41554a;font-size:13px}@media(max-width:520px){header{gap:10px}.summary{gap:5px}.summary small{font-size:11px}td{font-size:13px}}
+</style></head><body><header><strong class="brand">PairClear</strong><small>Settlement receipt · Local EVM</small></header><main>
+<h1>Two invoices, one payment.</h1>
+<div class="summary"><div><small>Accepted invoices</small><b id="gross"></b></div><div><small>Received by creditor</small><b id="net"></b></div><div><small>Held for review</small><b id="held"></b></div></div>
+<h2>Service ledger</h2><table><thead><tr><th>Service</th><th>Debtor → creditor</th><th>demoUSD</th><th>Status</th></tr></thead><tbody id="ledger"></tbody></table>
+<h2>Verify mutual consent</h2><p>Change the indexing amount to see whether both signatures still verify against the proposal.</p>
+<div class="controls"><label for="amount">Indexing amount</label><input type="number" id="amount" min="0" step="0.1" value="10"><button type="button" id="reset">Restore signed amount</button></div>
+<output id="result" aria-live="polite"></output>
+<details><summary>Settlement evidence</summary><p id="real"></p><p>Local transaction<br><code id="tx"></code></p><p>Signed manifest digest<br><code id="digest"></code></p><p>Uniswap v3 pool on the local chain<br><code id="pool"></code></p></details>
+<footer>The original run used builder-operated test accounts and fixture service receipts. The verifier checks the two EOA signatures offline. Chain observations below the ledger come from the local run.</footer>
+</main><script>/*ETHERS*/</script><script id="payload" type="application/json">/*DATA*/</script><script>
+const {record:r,types,invoiceType}=JSON.parse(document.getElementById("payload").textContent);
+const el=id=>document.getElementById(id);
+const labels=["Indexing","Summary","Unmatched delivery"];
+const amountOf=row=>ethers.formatEther(row.amount).replace(/\.0$/,"");
+r.rows.forEach((row,i)=>{const tr=el("ledger").insertRow();[labels[i],row.aOwesB?"A → B":"B → A",amountOf(row),row.status].forEach((v,j)=>{const cell=tr.insertCell();cell.textContent=v;if(j===3)cell.className="state "+row.status;});});
+el("gross").textContent=r.gross;el("net").textContent=r.netReceived;el("held").textContent=r.rows.filter(x=>x.status==="open").length;
+el("tx").textContent=r.transaction;el("digest").textContent=r.digest;el("pool").textContent=r.pool;
+el("real").textContent="Funding spent: "+r.fundingSpent+" demoIN. Unused input returned: "+r.unusedInput+" demoIN. Fresh-nonce replay rejected: "+r.freshNonceReplayRejected+".";
+const signed=r.signedInvoiceIds.map(id=>r.rows.find(row=>row.id===id));
+function verify(){
+ let ok=false;
+ try{const rows=signed.map((row,i)=>i===0?{...row,amount:ethers.parseEther(el("amount").value)}:row);
+ const invoicesHash=ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode([invoiceType],[rows]));
+ const message={...r.terms,invoicesHash};
+ ok=ethers.TypedDataEncoder.hash(r.domain,types,message)===r.digest &&
+   [r.terms.a,r.terms.b].every((addr,i)=>ethers.verifyTypedData(r.domain,types,message,r.signatures[i])===addr);
+ }catch{}
+ el("result").className=ok?"state":"invalid";
+ el("result").textContent=ok?"Both signatures verified.":"The proposal differs from the signed agreement.";
+}
+el("amount").addEventListener("input",verify);el("reset").onclick=()=>{el("amount").value=amountOf(signed[0]);verify();};verify();
+</script></body></html>

@@ -1,0 +1,59 @@
+{
+  "network": "local Hardhat EVM",
+  "asset": "demoUSD (18 decimals)",
+  "domain": {
+    "name": "PairClear",
+    "version": "1",
+    "chainId": "31337",
+    "verifyingContract": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788"
+  },
+  "terms": {
+    "a": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "b": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "nonce": "1",
+    "expiry": "1796374519",
+    "swap": true,
+    "maxInput": "4000000000000000000"
+  },
+  "rows": [
+    {
+      "id": "0x552c7cb81649d4955f6b9a035cad7cf5f0771b5470ad2b06098391de60ca14c1",
+      "receipt": "0x5ace8d90d9fe6b286b4a8cbae9b5cb3f490a6447d7a301ba9e06654acd9859a8",
+      "amount": "10000000000000000000",
+      "aOwesB": true,
+      "status": "closed"
+    },
+    {
+      "id": "0x063cb998b0ab7a41ead7203477419701a1ffd102cdcb260be17af63360b56651",
+      "receipt": "0xca741095bb3e4448cd2df310a402d81b52bdbbdac53dc2ebe2ceb18359f8bcc1",
+      "amount": "7000000000000000000",
+      "aOwesB": false,
+      "status": "closed"
+    },
+    {
+      "id": "0x9a70ac372b23dacbf88697888c9599b47dc16f7d11710f134349f816847ae909",
+      "receipt": "0xd8879aa845dc08b824fb7a879213b736f95360784ac461bbf66791e07fa2711a",
+      "amount": "2000000000000000000",
+      "aOwesB": true,
+      "status": "open"
+    }
+  ],
+  "signedInvoiceIds": [
+    "0x552c7cb81649d4955f6b9a035cad7cf5f0771b5470ad2b06098391de60ca14c1",
+    "0x063cb998b0ab7a41ead7203477419701a1ffd102cdcb260be17af63360b56651"
+  ],
+  "signatures": [
+    "0x9ea14fe4dd5593f4436f0e06f41565c45d54f56805e2a637a424f8d770b3319b1e340139b033dff0821494956e3f4509c72f3b941e23a882170998870c882f2f1b",
+    "0x6e08286273badc5763c4a4d99b55f069d95f1fd2ad8a93e64608188fa85be15c26353318ddb9f6bd0c6f5867be632b00e1ab9aba58e823c195d3766cc5ff0b901b"
+  ],
+  "digest": "0xc2febbdc164c29da6afdd98f0959d806972763b25051554b27e15cbc19945443",
+  "transaction": "0xe59caa2d17d87e7592478c1024c9cae72f0605f5d2b41ca772613a8e3dd53296",
+  "contract": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
+  "pool": "0x0daC8fCA3592681792D9f47Aa621F42B2A847FC7",
+  "router": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+  "gross": "17",
+  "netReceived": "3.0",
+  "fundingSpent": "3.009117354764374126",
+  "unusedInput": "0.990882645235625874",
+  "freshNonceReplayRejected": true
+}

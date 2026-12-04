@@ -1,0 +1,43 @@
+{
+  "network": "Ethereum Sepolia",
+  "block": 12268258,
+  "readOnly": true,
+  "addresses": {
+    "factory": "0x0227628f3F023bb0B980b67D528571c95c6DaC1c",
+    "quoter": "0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3",
+    "router": "0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E",
+    "weth": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+    "usdc": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238"
+  },
+  "output": "3 test USDC",
+  "trials": [
+    {
+      "fee": 100,
+      "pool": "0xFeEd501c2B21D315F04946F85fC6416B640240b5",
+      "status": "quoted",
+      "wethIn": "0.000063668501579408",
+      "weiIn": "63668501579408"
+    },
+    {
+      "fee": 500,
+      "pool": "0x3289680dD4d6C10bb19b899729cda5eEF58AEfF1",
+      "status": "quoted",
+      "wethIn": "0.000063685106898638",
+      "weiIn": "63685106898638"
+    },
+    {
+      "fee": 3000,
+      "pool": "0x6Ce0896eAE6D4BD668fDe41BB784548fb8F59b50",
+      "status": "quoted",
+      "wethIn": "0.000063758984917921",
+      "weiIn": "63758984917921"
+    },
+    {
+      "fee": 10000,
+      "pool": "0x6418EEC70f50913ff0d756B48d32Ce7C02b47C47",
+      "status": "quoted",
+      "wethIn": "0.000064052361468977",
+      "weiIn": "64052361468977"
+    }
+  ]
+}
