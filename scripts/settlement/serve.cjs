@@ -2,8 +2,8 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const { compile } = require("../compile");
-const { types, invoiceType, makeInvoice } = require("../agents");
-const { parseUnits } = require("ethers");
+const { types, invoiceType } = require("../agents");
+const { prepareFixture } = require("./fixtures.cjs");
 const host = "127.0.0.1:4180";
 const config = {
   chainId: 11155111,
@@ -15,11 +15,7 @@ const config = {
   quoter: "0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3",
   pool: "0xFeEd501c2B21D315F04946F85fC6416B640240b5",
   fee: 100, abi: compile().PairClear.abi, types, invoiceType,
-  rows: [
-    makeInvoice("index/job-87","index digest: 210",parseUnits("10",6),true),
-    makeInvoice("summary/job-12","summary digest: 803",parseUnits("7",6),false),
-    makeInvoice("index/job-88","claimed delivery without receipt",parseUnits("2",6),true)
-  ]
+  ...prepareFixture()
 };
 const json = JSON.stringify(config, (_,v)=>typeof v==="bigint"?v.toString():v);
 const routes = new Map([

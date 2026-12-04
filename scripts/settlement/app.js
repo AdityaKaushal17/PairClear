@@ -13,7 +13,8 @@ async function start() {
   const storageKey = "pairclear-close-" + c.chainId + "-" + c.contract;
   let order = JSON.parse(localStorage.getItem(storageKey) || "null");
   const save = () => localStorage.setItem(storageKey, JSON.stringify(order));
-  const rows = c.rows.slice(0,2);
+  const rows = c.acceptedInvoiceIds.map(id => c.rows.find(row => row.id === id));
+  if (rows.length !== 2 || rows.some(row => !row)) throw Error("This demo requires two accepted invoices.");
   const invoicesHash = keccak256(AbiCoder.defaultAbiCoder().encode([c.invoiceType],[rows]));
   const domain = {name:"PairClear",version:"1",chainId:c.chainId,verifyingContract:c.contract};
   const message = () => ({...order.terms,invoicesHash});

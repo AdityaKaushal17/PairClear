@@ -7,7 +7,7 @@ const s=await setup(),{a,b,usd,input,clear,router,poolAddr}=s;
 const {types,invoiceType}=require(here+'/scripts/agents');
 const rows=s.invoices.map((r,i)=>({...r,amount:ethers.parseUnits(['10','7','2'][i],6).toString()}));
 const quoter='0x0000000000000000000000000000000000001234';
-const c={payer:a.address,contract:clear.target,weth:input.target,usdc:usd.target,router:router.target,fee:3000,chainId:31337,pool:poolAddr,abi:clear.interface.fragments.map(x=>x.format('json')).map(JSON.parse),quoter,rows,types,invoiceType};
+const c={payer:a.address,contract:clear.target,weth:input.target,usdc:usd.target,router:router.target,fee:3000,chainId:31337,pool:poolAddr,abi:clear.interface.fragments.map(x=>x.format('json')).map(JSON.parse),quoter,rows,acceptedInvoiceIds:require("./fixtures.cjs").prepareFixture().acceptedInvoiceIds,types,invoiceType};
 let selected=a.address;
 const abi=new ethers.Interface(['function quoteExactOutputSingle((address,address,uint256,uint24,uint160)) returns(uint256,uint160,uint32,uint256)']);
 const mm={async request({method,params}){

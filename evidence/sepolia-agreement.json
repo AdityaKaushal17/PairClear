@@ -1,0 +1,92 @@
+{
+  "signedAgreement": {
+    "domain": {
+      "name": "PairClear",
+      "version": "1",
+      "chainId": 11155111,
+      "verifyingContract": "0x68aaF1eA323A7B9e54b40bc317cA7Db404f2E02f"
+    },
+    "types": {
+      "Close": [
+        {
+          "name": "a",
+          "type": "address"
+        },
+        {
+          "name": "b",
+          "type": "address"
+        },
+        {
+          "name": "nonce",
+          "type": "uint256"
+        },
+        {
+          "name": "expiry",
+          "type": "uint256"
+        },
+        {
+          "name": "swap",
+          "type": "bool"
+        },
+        {
+          "name": "maxInput",
+          "type": "uint256"
+        },
+        {
+          "name": "invoicesHash",
+          "type": "bytes32"
+        }
+      ]
+    },
+    "invoiceType": "tuple(bytes32 id,bytes32 receipt,uint128 amount,bool aOwesB)[]",
+    "terms": {
+      "a": "0x9B1a8f2E2f16C77C2F97024378515059E0549374",
+      "b": "0xbf9965Cb23574f99343706823F6086664c5D53Da",
+      "nonce": "1796373924",
+      "expiry": "1796377524",
+      "swap": true,
+      "maxInput": "64948994735721"
+    },
+    "rows": [
+      {
+        "id": "0x552c7cb81649d4955f6b9a035cad7cf5f0771b5470ad2b06098391de60ca14c1",
+        "receipt": "0x5ace8d90d9fe6b286b4a8cbae9b5cb3f490a6447d7a301ba9e06654acd9859a8",
+        "amount": "10000000",
+        "aOwesB": true
+      },
+      {
+        "id": "0x063cb998b0ab7a41ead7203477419701a1ffd102cdcb260be17af63360b56651",
+        "receipt": "0xca741095bb3e4448cd2df310a402d81b52bdbbdac53dc2ebe2ceb18359f8bcc1",
+        "amount": "7000000",
+        "aOwesB": false
+      }
+    ],
+    "signatures": [
+      "0x1c0bfba6b36596a0dd74184538a23a9461c3eef77b70614152b479f24fc48cf151f499db90f12743620ebcc9c729232ea116d6f75553247e746f6fb12e7038071b",
+      "0xf8f2651585b329243d2fdd7cccec47c8c7f4ad0cdd72500357bc1c4449cb294941869e5681945d9e966d8b016595838db1013b0d937f222ba5c057c577837d661b"
+    ]
+  },
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "transaction": "0x41e9bddbcfd245385e840496b851e8614a14aeeb74d5b56fd75019a3ba42036f",
+  "block": 12268523,
+  "blockHash": "0x2a843079e45a5a79177ffb92d482fbd56df85e07ab22b082cdd48be26a087641",
+  "contract": "0x68aaF1eA323A7B9e54b40bc317cA7Db404f2E02f",
+  "pool": "0xFeEd501c2B21D315F04946F85fC6416B640240b5",
+  "settlementToken": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+  "payer": "0x9B1a8f2E2f16C77C2F97024378515059E0549374",
+  "creditor": "0xbf9965Cb23574f99343706823F6086664c5D53Da",
+  "digest": "0x4b1753ce4d309adc98e2998358206d21c0e4026ac3185acf9acb5d18631a698a",
+  "bothEoaSignaturesVerified": true,
+  "closedInvoiceKeys": [
+    "0xe0a697ed4e7d60f03da04f45882776c92ce961a7623f2191d4e74541fc117ba9",
+    "0xf463828996b3e2fad5488a1341b8ebe04026c85c6c27ee14370c7e944840a1e1"
+  ],
+  "grossTestUSDC": "17",
+  "receivedTestUSDC": "3",
+  "spentTestWETH": "0.00006367548503502",
+  "maximumTestWETH": "0.000064948994735721",
+  "heldInvoiceKey": "0xc8497d3f4e07ddc1dfeba762b0d083b0a612c286ab2e028242c1a3ac5edfe824",
+  "heldInvoiceConsumedAtSettlementBlock": false,
+  "explorer": "https://sepolia.etherscan.io/tx/0x41e9bddbcfd245385e840496b851e8614a14aeeb74d5b56fd75019a3ba42036f"
+}

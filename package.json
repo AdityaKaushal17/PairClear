@@ -7,7 +7,10 @@
     "demo": "node scripts/demo.js",
     "test": "node --test test/*.test.js",
     "compile": "node scripts/compile.js",
-    "quote:sepolia": "node scripts/quote.js"
+    "quote:sepolia": "node scripts/quote.js",
+    "verify:sepolia": "node scripts/settlement/verify-public.cjs",
+    "build:receipt": "node scripts/build-public.cjs",
+    "test:wallet": "node scripts/settlement/test-local.cjs"
   },
   "engines": {
     "node": ">=22"

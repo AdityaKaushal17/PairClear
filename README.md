@@ -52,3 +52,17 @@ Protocol references: [Uniswap Ethereum deployments](https://docs.uniswap.org/con
 ## AI assistance disclosure
 
 Codex generated the PairClear contract, fixture contracts, scripts, test cases, viewer, project configuration and documentation during this build. Codex executed the local demo, regression tests and the read-only public quote request. Protocol dependencies and upstream bytecode are attributed above. Aditya ran the local tests and demo, deployed the contract via MetaMask, and completed the two-account settlement on Sepolia. Codex wrote and ran the read-only receipt verifier.
+
+## For judges
+
+Open [the public receipt viewer](docs/index.html) from a downloaded checkout or serve the docs directory as a static site. GitHub's source browser shows the HTML source. The viewer checks both signatures from the recorded Sepolia agreement and lets you edit a copy. [View the settlement on Etherscan](https://sepolia.etherscan.io/tx/0x41e9bddbcfd245385e840496b851e8614a14aeeb74d5b56fd75019a3ba42036f).
+
+![Public settlement receipt](docs/settlement-preview.png)
+
+**Integration:** [Signed settlement](contracts/PairClear.sol#L65), [exact-output router call](contracts/PairClear.sol#L100), [quote preparation](scripts/settlement/app.js#L60), [receipt checks](scripts/settlement/verify-public.cjs#L17), and [developer feedback](FEEDBACK.md).
+
+**Project guides:** [Concepts](docs/01-concepts.md) · [Architecture](docs/02-architecture.md) · [Code and operations](docs/03-code-and-operations.md) · [Submission and judge questions](docs/04-submission.md) · [AI disclosure](docs/ai-and-provenance.md).
+
+After installing dependencies, run `npm run verify:sepolia` to check the public receipt. The public run used human-operated wallets and fixed service fixtures. The later receipt explorer and shared receipt-book review in the browser release were built against the recorded transaction.
+
+Original project code is offered under the [MIT license](LICENSE). Upstream materials retain their respective licenses under scripts/upstream and viewer.

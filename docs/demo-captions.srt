@@ -1,0 +1,147 @@
+1
+00:00:00,300 --> 00:00:03,019
+Two services can buy work from each other all day.
+
+2
+00:00:03,019 --> 00:00:08,068
+When one delivery is disputed, what are they actually willing to pay for? This is PairClear.
+
+3
+00:00:08,068 --> 00:00:11,397
+You are looking at a recorded settlement on Ethereum Sepolia.
+
+4
+00:00:11,397 --> 00:00:13,728
+Both test accounts were operated by Aditya.
+
+5
+00:00:13,728 --> 00:00:16,835
+You can inspect the receipt without connecting a wallet.
+
+6
+00:00:17,785 --> 00:00:19,466
+Start with the three invoices.
+
+7
+00:00:19,466 --> 00:00:22,017
+Account A owes ten test dollars for indexing.
+
+8
+00:00:22,017 --> 00:00:23,988
+Account B owes seven for a summary.
+
+9
+00:00:23,988 --> 00:00:26,828
+The two fixture receipt books agree on those jobs.
+
+10
+00:00:26,828 --> 00:00:30,249
+There is also a two dollar charge for an unmatched delivery.
+
+11
+00:00:30,249 --> 00:00:32,568
+Account A has no accepted receipt for it.
+
+12
+00:00:32,568 --> 00:00:37,495
+The two parties agree on seventeen in gross obligations, leaving just three due to B.
+
+13
+00:00:38,445 --> 00:00:43,573
+What exactly did those two accounts authorize? Both signed the same typed agreement.
+
+14
+00:00:43,573 --> 00:00:49,072
+It commits to the ordered invoice list, the two parties, the spending cap, and the expiry.
+
+15
+00:00:49,072 --> 00:00:52,903
+Try changing the indexing invoice from ten to eleven in a copy.
+
+16
+00:00:52,903 --> 00:00:55,498
+Now zero of the two expected signers match.
+
+17
+00:00:55,498 --> 00:00:59,205
+Restore the signed amount, and both signatures verify again.
+
+18
+00:01:00,155 --> 00:01:02,032
+The payer held wrapped test ether.
+
+19
+00:01:02,032 --> 00:01:04,649
+The creditor wanted exactly three test dollars.
+
+20
+00:01:04,649 --> 00:01:08,575
+A fixed input swap would make the amount received depend on the price.
+
+21
+00:01:08,575 --> 00:01:12,272
+PairClear used Uniswap version three in exact output mode instead.
+
+22
+00:01:12,272 --> 00:01:14,093
+The payer signed a maximum input.
+
+23
+00:01:14,093 --> 00:01:19,725
+The router delivered the three units to the creditor, and the contract returned the unused funding.
+
+24
+00:01:20,675 --> 00:01:23,794
+Here is the Solidity that makes that promise enforceable.
+
+25
+00:01:23,794 --> 00:01:30,534
+PairClear gives the router a capped allowance, sets the creditor as recipient and sets the net amount as the exact output.
+
+26
+00:01:30,534 --> 00:01:34,098
+After the swap it clears the allowance and returns the remainder.
+
+27
+00:01:34,098 --> 00:01:38,220
+If the swap fails, the invoice closures in the same transaction roll back.
+
+28
+00:01:39,170 --> 00:01:41,376
+There are two ways to test the result.
+
+29
+00:01:41,376 --> 00:01:50,318
+The local regression suite checks what happens if someone presents the same invoices again under a fresh nonce, changes the cap, or tries to exceed it.
+
+30
+00:01:50,318 --> 00:01:52,703
+The public verifier takes a second route.
+
+31
+00:01:52,703 --> 00:02:00,095
+It reads the actual Sepolia transaction and its logs, recovers both signer addresses, and checks the transfer from the pool.
+
+32
+00:02:01,045 --> 00:02:08,450
+At block twelve million, two hundred sixty eight thousand, five hundred twenty three, the creditor received three test U S D C.
+
+33
+00:02:08,450 --> 00:02:09,802
+Two invoice keys closed.
+
+34
+00:02:09,802 --> 00:02:12,623
+The third key was still unconsumed at that block.
+
+35
+00:02:12,623 --> 00:02:15,796
+That last result comes from a historical contract read.
+
+36
+00:02:15,796 --> 00:02:18,324
+The delivery dispute itself is fixture data.
+
+37
+00:02:18,324 --> 00:02:22,555
+Open the transaction link or run the verifier to reproduce these checks.

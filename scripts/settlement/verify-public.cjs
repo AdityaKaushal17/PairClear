@@ -47,6 +47,9 @@ async function main() {
   const held=key(terms.b,terms.a,id("index/job-88"));
   const result=await rpc("eth_call",[{to:contract,data:api.encodeFunctionData("consumed",[held])},receipt.blockNumber]);
   assert.equal(api.decodeFunctionResult("consumed",result)[0],false);
-  console.log(JSON.stringify({network:"Ethereum Sepolia",chainId:11155111,transaction:txHash,block:Number(BigInt(receipt.blockNumber)),blockHash:receipt.blockHash,contract,pool,settlementToken:usdc,payer:terms.a,creditor:terms.b,digest,bothEoaSignaturesVerified:true,closedInvoiceKeys:closedKeys,grossTestUSDC:"17",receivedTestUSDC:"3",spentTestWETH:formatEther(settled.inputSpent),maximumTestWETH:formatEther(terms.maxInput),heldInvoiceKey:held,heldInvoiceConsumedAtSettlementBlock:false,explorer:"https://sepolia.etherscan.io/tx/"+txHash},null,2));
+  const signedAgreement = process.argv.includes("--include-agreement") ? {
+    domain, types, invoiceType, terms:terms.toObject(), rows:rows.map(row=>row.toObject()), signatures:[sigA,sigB]
+  } : undefined;
+  console.log(JSON.stringify({signedAgreement,network:"Ethereum Sepolia",chainId:11155111,transaction:txHash,block:Number(BigInt(receipt.blockNumber)),blockHash:receipt.blockHash,contract,pool,settlementToken:usdc,payer:terms.a,creditor:terms.b,digest,bothEoaSignaturesVerified:true,closedInvoiceKeys:closedKeys,grossTestUSDC:"17",receivedTestUSDC:"3",spentTestWETH:formatEther(settled.inputSpent),maximumTestWETH:formatEther(terms.maxInput),heldInvoiceKey:held,heldInvoiceConsumedAtSettlementBlock:false,explorer:"https://sepolia.etherscan.io/tx/"+txHash},(_,value)=>typeof value==="bigint"?value.toString():value,2));
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
