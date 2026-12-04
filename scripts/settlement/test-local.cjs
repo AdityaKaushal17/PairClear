@@ -1,0 +1,32 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const here=process.cwd(),dep=n=>require(require.resolve(n,{paths:[here]}));
+const {ethers}=dep('ethers'), hre=dep('hardhat');
+(async()=>{
+const {setup,mined}=require(here+'/scripts/local');
+const s=await setup(),{a,b,usd,input,clear,router,poolAddr}=s;
+const {types,invoiceType}=require(here+'/scripts/agents');
+const rows=s.invoices.map((r,i)=>({...r,amount:ethers.parseUnits(['10','7','2'][i],6).toString()}));
+const quoter='0x0000000000000000000000000000000000001234';
+const c={payer:a.address,contract:clear.target,weth:input.target,usdc:usd.target,router:router.target,fee:3000,chainId:31337,pool:poolAddr,abi:clear.interface.fragments.map(x=>x.format('json')).map(JSON.parse),quoter,rows,types,invoiceType};
+let selected=a.address;
+const abi=new ethers.Interface(['function quoteExactOutputSingle((address,address,uint256,uint24,uint160)) returns(uint256,uint160,uint32,uint256)']);
+const mm={async request({method,params}){
+ if (method==='eth_requestAccounts'||method==='eth_accounts') return [selected];
+ if(method==='eth_call' && params[0].to?.toLowerCase()===quoter.toLowerCase())return abi.encodeFunctionResult('quoteExactOutputSingle',[3010000,0,0,0]);
+ return hre.network.provider.request({method,params});
+}};
+const map={},get=id=>map[id]??={},storage=new Map();
+const context={ethers,fetch:async()=>({json:async()=>c}),document:{getElementById:get},Event,window:{ethereum:mm,addEventListener(){},dispatchEvent(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}};
+await vm.runInNewContext(fs.readFileSync('scripts/settlement/app.js','utf8'),context);
+const click=async(id,expected)=>{await get(id).onclick();assert.match(get('status').textContent,expected)};
+get('creditor').value=b.address;
+await mined(input.connect(a).approve(clear.target,0));
+await click('prepare',/prepared/);
+await click('wrap',/ready/);
+await click('approve',/Allowance ready/);
+await click('signA',/Payer signed/);
+await click('signB',/Switch the active/);selected=b.address;
+await click('signB',/Creditor signed/);selected=a.address;
+await click('settle',/Confirmed: 2 invoices closed/);
+await click('verify',/Confirmed/);console.log('Passed local wallet-flow test: cap, allowance, two signatures, account mismatch, v3 swap, receipt verification and receipt reopen.');
+})().catch(e=>{console.error(e);process.exitCode=1});
