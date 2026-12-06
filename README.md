@@ -28,6 +28,8 @@ No human touches anything after the command starts. Every round, both agents:
 4. **Price the swap themselves.** The payer reads `slot0` and `liquidity` from the Uniswap v3 pool and reproduces SqrtPriceMath rounding to quote the exact-output input. It signs a ceiling of quote + 0.5% and **refuses** if fee + price impact exceeds its policy or the ceiling exceeds its budget.
 5. **Settle.** Both sign independently against their own books; the creditor submits as keeper; SwapRouter02 delivers exactly the net.
 
+**Watch it run (20 s, real speed):** [docs/autopilot-demo.mp4](docs/autopilot-demo.mp4)
+
 Default run: 3 autonomous settlements close 11 invoices, 48 demoUSD gross with 36 moved (25% less transferred). The agent's off-chain quote matched the router's actual input **to the wei** in every swap. The late receipt was held in round 1 and closed in round 4; the disputed output never got both signatures. Output: `evidence/autopilot-run.json`. Tests in `test/autopilot.test.js` cover the wei-exact quote, the late-receipt release, the open dispute, and both refusal paths (cost policy and budget), with no state change on chain when the payer refuses.
 
 ## How the close works
