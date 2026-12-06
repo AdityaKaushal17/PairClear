@@ -1,6 +1,53 @@
 # PairClear
 
-Two service agents owe each other money. PairClear closes the invoices both agents accept and pays the difference. In the included example, indexing costs 10 demoUSD and summarization earns 7 in the opposite direction. The creditor receives exactly 3 demoUSD through Uniswap v3. A separate 2-unit charge lacks a matching receipt and stays open.
+[![ci](https://github.com/AdityaKaushal17/PairClear/actions/workflows/ci.yml/badge.svg)](https://github.com/AdityaKaushal17/PairClear/actions/workflows/ci.yml)
+
+**Netting and settlement for agent-to-agent services.** Two agents that sell work to each other don't need to send money each way. PairClear closes the invoices both sides' books agree on, binds that list to two EIP-712 signatures, and pays only the difference. The payment is one exact-output Uniswap v3 swap, so the creditor gets exactly what it's owed and the payer's spend is capped by a ceiling it signed. Disputed invoices stay open.
+
+| | |
+| --- | --- |
+| **Live on Sepolia** | 17 test USDC of obligations closed with **one 3 USDC swap**; the disputed invoice stayed open · [transaction](https://sepolia.etherscan.io/tx/0x41e9bddbcfd245385e840496b851e8614a14aeeb74d5b56fd75019a3ba42036f) · contract `0x68aaF1eA323A7B9e54b40bc317cA7Db404f2E02f` |
+| **Autonomous** | Over 6 rounds with no human input: 11 invoices closed in 3 settlements, **25% less moved** than gross, swap quotes off by **0 wei** · [20 s recording](docs/autopilot-demo.mp4) |
+| **Smart-account ready** | Consent is checked with `SignatureChecker`, so an agent can be an EOA or an **ERC-1271 smart account**; tested in `test/smart-account.test.js` |
+| **Tested** | 15 tests, run in CI on every push |
+
+## Judge it in 60 seconds
+
+1. **See it happened.** Open the [Sepolia transaction](https://sepolia.etherscan.io/tx/0x41e9bddbcfd245385e840496b851e8614a14aeeb74d5b56fd75019a3ba42036f): two `InvoiceClosed` events, a v3 `Swap`, and 3 test USDC sent from the pool straight to the creditor, all in one transaction.
+2. **Watch the agents run alone.** Play [docs/autopilot-demo.mp4](docs/autopilot-demo.mp4) (20 s, real speed).
+3. **Reproduce it.** `npm ci && npm test && npm run autopilot`: offline, no keys, about 30 seconds.
+4. **Read the core.** [`settle`](contracts/PairClear.sol#L65) (about 30 lines) and the [exact-output call](contracts/PairClear.sol#L100).
+
+## Why this belongs on chain
+
+Agent economies are full of **reciprocal flows**: an indexing agent buys summaries from the agent it indexes for. Paying each invoice separately wastes gas and swap fees, and it makes every payment a trust decision. PairClear turns a pile of invoices into **one consented state change**: either both books' agreed invoices close and the net is paid, or nothing happens. Uniswap is the natural rail because debts are denominated in a unit (USDC) while agents hold whatever they earned (WETH). An **exact-output** swap settles a fixed debt out of a variable treasury, and the signed `maxInput` turns price risk into a number the payer agreed to in advance.
+
+## What the contract guarantees
+
+| Invariant | Enforced by |
+| --- | --- |
+| Nothing closes without **both** parties' signatures over the exact ordered invoice list, terms, chain and contract | EIP-712 digest + `SignatureChecker` (EOA or ERC-1271) |
+| An invoice closes **at most once**, even under a fresh nonce or a different bundle | `consumed[keccak(issuer, customer, id)]` |
+| The same signed bundle can't be replayed | `closed[digest]` |
+| The creditor receives **exactly** the net; the payer never spends more than its signed `maxInput` | `exactOutputSingle` with `amountInMaximum = maxInput` |
+| Leftover funding returns to the payer; no allowance or balance is left in the contract | refund + `forceApprove(router, 0)` |
+| Invoice closes and the payment are **atomic** | a failed swap reverts the whole `settle` |
+| Consent expires | `expiry` checked before anything else |
+
+## Threat model, briefly
+
+- **Submitter:** anyone can submit a signed bundle, which is safe because the bundle fixes every parameter. In Autopilot the creditor submits it, since it's the party that wants to be paid.
+- **Price:** the payer is exposed up to `maxInput` and no further. Autopilot sets it to quote + 0.5% and refuses to sign when fee plus impact goes over its policy.
+- **Disputes:** PairClear doesn't judge whether the work was good. It only refuses to close anything both books don't match. Proving delivery quality needs service-specific evidence and is out of scope.
+- **Scope:** one token pair and fee tier per deployment, at most 32 invoices per bundle, and only ordinary ERC-20s (no fee-on-transfer or rebasing tokens).
+
+## What's live and what's local
+
+| Live on Ethereum Sepolia | Local Hardhat EVM (real v3 factory + SwapRouter02 bytecode) |
+| --- | --- |
+| Contract deploy, both signatures, the v3 swap, the USDC transfer, two invoice closes, the held invoice left open at that block | Autopilot's multi-round runs, the ERC-1271 smart account, and all failure paths (replay, over-cap, expiry, duplicates) |
+
+Both Sepolia accounts were operated by one builder, and the service jobs are fixtures.
 
 ## Run it
 
@@ -52,6 +99,8 @@ Default run: 3 autonomous settlements close 11 invoices, 48 demoUSD gross with 3
 | viewer/receipt.html and scripts/render.js | Build the standalone interactive receipt |
 | scripts/autopilot.js | Multi-round autonomous agents: reconcile, hold, pool-state quoting, cost policy, keeper submission |
 | test/autopilot.test.js | Autopilot invariants: wei-exact quotes, late receipts, open disputes, refusal paths |
+| test/smart-account.test.js | An agent that is an ERC-1271 smart account settles; a key that does not own it is refused |
+| .github/workflows/ci.yml | Runs every test and an Autopilot round on each push |
 | test/settlement.test.js | Nine tests covering mutual consent, replay, refunds, cap failures, expiry, duplicates, reverse and zero balances |
 | evidence/ | Sample local settlement and a separate public testnet quote snapshot |
 
