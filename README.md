@@ -82,6 +82,23 @@ No human touches anything after the command starts. Every round, both agents:
 
 Default run: 3 autonomous settlements close 11 invoices, 48 demoUSD gross with 36 moved (25% less transferred). The agent's off-chain quote matched the router's actual input **to the wei** in every swap. The late receipt was held in round 1 and closed in round 4; the disputed output never got both signatures. Output: `evidence/autopilot-run.json`. Tests in `test/autopilot.test.js` cover the wei-exact quote, the late-receipt release, the open dispute, and both refusal paths (cost policy and budget), with no state change on chain when the payer refuses.
 
+### At scale
+
+The same agents, the same policy, more traffic. Run `node scripts/autopilot.js 30 11` to reproduce it.
+
+| | 6 rounds (seed 7) | 30 rounds (seed 11) |
+| --- | --- | --- |
+| Invoices closed | 11 | 47 |
+| Settlements (one v3 swap each) | 3 | 13 |
+| Value not moved, thanks to netting | 25% | **56%** |
+| Quote error vs SwapRouter02 | 0 wei | 0 wei |
+
+Netting compounds: the longer two agents trade, the more of their flow cancels out. Over 30 rounds the whole close, swap included, costs about 73k gas per invoice (`gasUsed` per settlement is recorded in `evidence/autopilot-run.json`).
+
+## Next: multilateral netting
+
+Two-party netting is the building block. In real agent economies the debts form loops: A owes B, B owes C, C owes A. In a loop like that, most of the money never has to move. The next step is a contract that accepts one signed obligation graph from N agents, cancels the cycles, and settles each agent's remaining net position with one exact-output swap. That is how clearing houses work. It reuses the pieces already here: per-invoice replay keys, signed spending caps, and quoting from pool state. It isn't built yet.
+
 ## How the close works
 
 1. Each policy worker checks job ID, receipt hash, amount and direction against its own book. The demo uses deterministic workers and sample service outputs.
