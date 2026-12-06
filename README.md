@@ -14,6 +14,22 @@ npm run demo
 
 Open `evidence/PairClear-Receipt.html` in a browser. Change the indexing amount from 10 to 11 and restore it. The viewer recomputes the EIP-712 digest and recovers both signers from the embedded receipt. Each new demo starts a fresh chain and writes a new receipt. The downloadable ZIP also includes the development history. Run `git clone history.bundle ../PairClear-dev` from the extracted folder to resume on the original branch.
 
+## Autopilot: the agents run the books themselves
+
+```sh
+npm run autopilot          # 6 rounds, seed 7; or: node scripts/autopilot.js <rounds> <seed>
+```
+
+No human touches anything after the command starts. Every round, both agents:
+
+1. **Log work.** Each issued job becomes an invoice. The issuer holds its receipt; the customer's copy can arrive late or differ.
+2. **Reconcile.** Only invoices that match both books are signable. A missing receipt is *held* and retried next round; a mismatched output hash stays open as a dispute.
+3. **Decide when to settle.** They wait until accepted gross reaches a threshold or the oldest invoice has waited too long, so one swap clears many invoices.
+4. **Price the swap themselves.** The payer reads `slot0` and `liquidity` from the Uniswap v3 pool and reproduces SqrtPriceMath rounding to quote the exact-output input. It signs a ceiling of quote + 0.5% and **refuses** if fee + price impact exceeds its policy or the ceiling exceeds its budget.
+5. **Settle.** Both sign independently against their own books; the creditor submits as keeper; SwapRouter02 delivers exactly the net.
+
+Default run: 3 autonomous settlements close 11 invoices, 48 demoUSD gross with 36 moved (25% less transferred). The agent's off-chain quote matched the router's actual input **to the wei** in every swap. The late receipt was held in round 1 and closed in round 4; the disputed output never got both signatures. Output: `evidence/autopilot-run.json`. Tests in `test/autopilot.test.js` cover the wei-exact quote, the late-receipt release, the open dispute, and both refusal paths (cost policy and budget), with no state change on chain when the payer refuses.
+
 ## How the close works
 
 1. Each policy worker checks job ID, receipt hash, amount and direction against its own book. The demo uses deterministic workers and sample service outputs.
@@ -32,6 +48,8 @@ Open `evidence/PairClear-Receipt.html` in a browser. Change the indexing amount 
 | scripts/local.js and scripts/demo.js | Deploy a local pool and settlement contract, fund it, close and record the resulting balances |
 | scripts/quote.js | Look up canonical Sepolia v3 pools and request block-pinned exact-output quotes |
 | viewer/receipt.html and scripts/render.js | Build the standalone interactive receipt |
+| scripts/autopilot.js | Multi-round autonomous agents: reconcile, hold, pool-state quoting, cost policy, keeper submission |
+| test/autopilot.test.js | Autopilot invariants: wei-exact quotes, late receipts, open disputes, refusal paths |
 | test/settlement.test.js | Nine tests covering mutual consent, replay, refunds, cap failures, expiry, duplicates, reverse and zero balances |
 | evidence/ | Sample local settlement and a separate public testnet quote snapshot |
 
@@ -51,7 +69,7 @@ Protocol references: [Uniswap Ethereum deployments](https://docs.uniswap.org/con
 
 ## AI assistance disclosure
 
-Codex generated the PairClear contract, fixture contracts, scripts, test cases, viewer, project configuration and documentation during this build. Codex executed the local demo, regression tests and the read-only public quote request. Protocol dependencies and upstream bytecode are attributed above. Aditya ran the local tests and demo, deployed the contract via MetaMask, and completed the two-account settlement on Sepolia. Codex wrote and ran the read-only receipt verifier.
+Codex generated the PairClear contract, fixture contracts, scripts, test cases, viewer, project configuration and documentation during this build. Claude (Anthropic) wrote the Autopilot (scripts/autopilot.js, test/autopilot.test.js and its README section) on December 6, after the Sepolia settlement. It runs on the local Hardhat EVM only; no new public transaction is claimed for it. Codex executed the local demo, regression tests and the read-only public quote request. Protocol dependencies and upstream bytecode are attributed above. Aditya ran the local tests and demo, deployed the contract via MetaMask, and completed the two-account settlement on Sepolia. Codex wrote and ran the read-only receipt verifier.
 
 ## For judges
 
