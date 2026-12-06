@@ -13,10 +13,13 @@
 
 ## Judge it in 60 seconds
 
+**Live receipt viewer:** https://adityakaushal17.github.io/PairClear/
+
 1. **See it happened.** Open the [Sepolia transaction](https://sepolia.etherscan.io/tx/0x41e9bddbcfd245385e840496b851e8614a14aeeb74d5b56fd75019a3ba42036f): two `InvoiceClosed` events, a v3 `Swap`, and 3 test USDC sent from the pool straight to the creditor, all in one transaction.
-2. **Watch the agents run alone.** Play [docs/autopilot-demo.mp4](docs/autopilot-demo.mp4) (20 s, real speed).
-3. **Reproduce it.** `npm ci && npm test && npm run autopilot`: offline, no keys, about 30 seconds.
-4. **Read the core.** [`settle`](contracts/PairClear.sol#L65) (about 30 lines) and the [exact-output call](contracts/PairClear.sol#L100).
+2. **Tamper with it in your browser.** Open the [live receipt viewer](https://adityakaushal17.github.io/PairClear/), click *Try 11 test USDC*, and watch both signatures stop verifying. Restore the amount and they verify again. No wallet needed.
+3. **Watch the agents run alone.** Play [docs/autopilot-demo.mp4](docs/autopilot-demo.mp4) (20 s, real speed).
+4. **Reproduce it.** `npm ci && npm test && npm run autopilot`: offline, no keys, about 30 seconds.
+5. **Read the core.** [`settle`](contracts/PairClear.sol#L65) (about 30 lines) and the [exact-output call](contracts/PairClear.sol#L100).
 
 ## Why this belongs on chain
 
